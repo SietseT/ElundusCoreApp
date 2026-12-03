@@ -36,7 +36,7 @@
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.7",
-    "eslint-plugin-vue": "^10.12.1",
+    "eslint-plugin-vue": "^10.13.0",
     "prettier": "^3.10.1",
     "radix-vue": "^1.9.17",
     "tailwind-merge": "^3.7.0",
