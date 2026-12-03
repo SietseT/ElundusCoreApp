@@ -28,7 +28,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.3.5",
-    "@tauri-apps/cli": "^2.12.6",
+    "@tauri-apps/cli": "^2.13.0",
     "@vitejs/plugin-vue": "^6.0.11",
     "@vueuse/core": "^15.0.0",
     "class-variance-authority": "^0.7.1",
