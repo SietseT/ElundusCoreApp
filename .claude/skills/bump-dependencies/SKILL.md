@@ -30,6 +30,7 @@ Updates both ecosystems in one branch and one PR, the way earlier bumps were don
    `awk -v n="<crate>" '$0=="name = \""n"\""{getline; print $3}' Cargo.lock`
 3. Stay on **Tauri 2.x**. `cargo search` lists Tauri 3 alpha versions; never move tauri, tauri-build or tauri-plugin-* to a new major or a pre-release.
 4. Keep `glib` where it is (dependabot ignores it too): Tauri 2 needs gtk 0.18 / glib 0.18.
+5. Bump the app's own **patch** version in `[package]` of `Cargo.toml` (e.g. `1.1.1` → `1.1.2`). It is the app's only version: `tauri.conf.json` has none and takes it from here, and the updater uses it to detect a release. The next build updates the `elundus-core` entry in `Cargo.lock` to match.
 
 ## 3. Verify
 
@@ -46,6 +47,6 @@ Notes:
 
 ## 4. Commit and PR
 
-- Commit `package.json`, `package-lock.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` (and `src-tauri/gen/schemas/*` if the build regenerated them) with message "Bump dependencies"; mention any security fix in the body.
+- Commit `package.json`, `package-lock.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` (and `src-tauri/gen/schemas/*` if the build regenerated them) with message "Bump dependencies" (the version bump goes in the same commit); mention any security fix in the body.
 - Push and open a PR against `main` with `gh`. The PR body has sections: Security (advisory, old → new version, `npm audit` result), npm, Cargo, Checks (what was run and what was not).
 - If `gh` isn't installed or the push has no credentials, don't try workarounds: give the user the `git push -u origin <branch>` command, the compare URL `https://github.com/SietseT/ElundusCoreApp/compare/main...<branch>` and the PR text.
